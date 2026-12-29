@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>วงเกมเครื่องเดียว</title>
+<meta name="claude:search" content="Thai party game box played by passing one phone around: Undercover, Spyfall, Werewolf, Avalon a two-team word clue game like Codenames, a Thai Chayen heads-up guessing game with many categories, a forbidden word game and question cards. The page deals secret roles, runs the night, timers and quests, and reveals the truth when someone is voted out. Bright red poster look with illustrated game cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Mitr:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#e2402c;--ink:#2a0a10;--sun:#ffd23f;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:#fff;font:17px/1.5 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{min-height:100%;max-width:760px;margin:auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3,button,.big{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:600}
+h1{font-size:clamp(34px,10vw,52px);line-height:1.15;margin:8px 0 0}h2{font-size:30px;line-height:1.25;margin:0}h3{font-size:19px;margin:0}
+p{margin:0;max-width:62ch}
+button{font-size:18px;min-height:52px;border:0;border-radius:14px;padding:10px 18px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.go{background:var(--sun);width:100%;min-height:60px;font-size:20px}
+button.dark{background:var(--ink);color:#fff;width:100%}
+button.line{background:transparent;color:inherit;border:2px solid currentColor;width:100%}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top button{min-height:44px;font-size:15px;padding:6px 14px;background:var(--ink);color:#fff}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.games button{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;border-radius:18px;box-shadow:0 6px 0 #a32416}
+.games button:active{transform:translateY(4px);box-shadow:0 2px 0 #a32416}
+.games svg{display:block;width:100%;height:auto}
+.games b{padding:10px 12px 0;font-size:19px;line-height:1.25}.games small{padding:0 12px 12px;font:15px/1.4 Anuphan,sans-serif;color:#6b3b40}
+.box{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.fill{flex:1;justify-content:center;text-align:center;align-items:center}
+.fill p{margin-inline:auto}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.names label{display:flex;align-items:center;background:#fdeae6;border-radius:12px}
+input{width:100%;min-height:46px;border:0;background:transparent;font:600 16px Anuphan,sans-serif;color:var(--ink);padding:0 12px;border-radius:12px}
+.names button{min-height:44px;width:40px;padding:0;background:transparent;font-size:20px;flex:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.step{display:flex;align-items:center;gap:6px}.step button{width:46px;min-height:46px;padding:0;background:#fdeae6;font-size:22px}.step b{min-width:34px;text-align:center;font-size:20px}
+ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.pick button{background:#fdeae6;overflow-wrap:anywhere}.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cover{flex:1;min-height:380px;background:var(--ink);border:10px solid #fff;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px;background-image:repeating-linear-gradient(45deg,#ffffff0f 0 10px,transparent 10px 22px)}
+.cover button,.box button{max-width:100%;overflow-wrap:anywhere}
+.cover .big{font-size:clamp(36px,12vw,58px);line-height:1.2;overflow-wrap:anywhere}
+.word{font:600 clamp(32px,10vw,46px)/1.25 Mitr,sans-serif;overflow-wrap:anywhere}
+.time{font:600 72px/1 Mitr,sans-serif;font-variant-numeric:tabular-nums}
+.note{background:var(--sun);color:var(--ink);border-radius:14px;padding:10px 14px}
+.roles{width:100%;border-collapse:collapse;text-align:left}.roles td{overflow-wrap:anywhere;padding:8px 4px;border-bottom:1px solid #f0d5d0}.roles .out{color:#8a6266}
+.tags{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:0;list-style:none;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%}
+.grid>*{font:600 clamp(13px,3.4vw,18px)/1.2 Anuphan,sans-serif;min-height:62px;padding:2px;border-radius:9px;background:#fbeedd;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.grid .r{background:#c81e3a;color:#fff}.grid .b{background:#1c56c9;color:#fff}.grid .n{background:#cbb9a4}.grid .x{background:#17070a;color:#fff}.grid button:disabled{opacity:1}
+.grid .o{opacity:.35}.grid small{font-size:13px;font-weight:400}.grid [aria-pressed=true]{outline:4px solid var(--sun)}
+.q{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}.q div{background:var(--ink);border-radius:12px;padding:8px 2px;line-height:1.25;font-size:14px}.q b{display:block;font-size:22px}.q .w{background:#fff;color:var(--ink)}.q .l{background:#7a0f1d}.q .now{outline:3px solid var(--sun)}
+@media(min-width:620px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:16px;min-height:44px;padding:6px 14px;background:#fdeae6}.chips [aria-pressed=true]{background:var(--ink);color:#fff}
+.guess{flex:1;min-height:200px;background:#fff;color:var(--ink);border-radius:26px;display:grid;place-items:center;text-align:center;padding:14px}
+.guess div{font:600 clamp(44px,15vw,110px)/1.2 Mitr,sans-serif;overflow-wrap:anywhere}.guess .s{font-size:clamp(34px,10vw,76px)}
+@keyframes ok{from{background:#1fa35b}}@keyframes no{from{background:#2a0a10}}.guess.ok{animation:ok .7s}.guess.no{animation:no .7s}
+.hit{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.hit button{min-height:112px;font-size:26px}
+@media(max-height:480px){.guess{min-height:90px;padding:4px}.guess div,.guess .s{font-size:min(9vw,20vh)}.hit button{min-height:68px}#app{gap:8px;padding-block:10px}}
+@media(prefers-reduced-motion:reduce){.guess{animation:none!important}.games button:active{transform:none}}
+</style></head><body><main id="app"><h1>วงเกมเครื่องเดียว</h1></main>
+<script src="words.js"></script>
+<script>
+{
+const app=document.getElementById('app'),KEY='wonggame1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const art=(bg,s)=>`<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="130" fill="${bg}"/>${s}</svg>`;
+const GAMES=[
+{id:'ch',name:'ชาเย็น',tag:`แปะหน้าผากทายคำ ${Object.keys(CHA).length} หมวด`,min:2,max:12,
+ art:art('#ff9a4d','<path d="M66 34h68l-9 84q-25 9-50 0z" fill="#fff"/><path d="M69 52h62l-7 62q-24 8-48 0z" fill="#d9601a"/><path d="M69 52h62l-2 18q-30 12-58 0z" fill="#ffd9b0"/><rect x="60" y="26" width="80" height="10" rx="5" fill="#2a0a10"/><path d="M108 28l10-24 7 3-9 21z" fill="#e2402c"/><rect x="82" y="78" width="15" height="15" rx="3" fill="#f0935a"/><rect x="102" y="86" width="15" height="15" rx="3" fill="#f0935a"/>'),
+ how:['เลือกหมวด แล้วยกมือถือแปะหน้าผาก หันจอให้เพื่อน ห้ามแอบดู','เพื่อนช่วยกันใบ้ด้วยคำพูดหรือท่าทาง ห้ามพูดคำบนจอหรือส่วนหนึ่งของคำนั้น','ทายถูกเงยหน้าขึ้น ทายไม่ออกก้มหน้าลง แล้วกลับมาตั้งตรงก่อนคำถัดไป หรือให้เพื่อนแตะปุ่มแทนก็ได้','หมดเวลาแล้วแตะแก้ผลได้ถ้ากดพลาด จากนั้นส่งต่อคนถัดไป ใครได้มากสุดชนะ']},
+{id:'fb',name:'คำต้องห้าม',tag:'หลอกให้เพื่อนพูดคำบนหัวตัวเอง',min:3,max:12,
+ art:art('#2a0a10','<path d="M44 26h112a14 14 0 0 1 14 14v44a14 14 0 0 1-14 14H98l-24 22v-22H44a14 14 0 0 1-14-14V40a14 14 0 0 1 14-14z" fill="#fff"/><circle cx="100" cy="62" r="25" fill="none" stroke="#e2402c" stroke-width="9"/><path d="M83 79l34-34" stroke="#e2402c" stroke-width="9"/>'),
+ how:['ส่งมือถือวน แต่ละคนเห็นคำต้องห้ามของเพื่อนทุกคน ยกเว้นของตัวเอง','คุยกันตามปกติ แล้วหลอกให้เพื่อนหลุดพูดคำของเขา','ใครหลุดพูด กดชื่อคนนั้น เว็บเฉลยคำแล้วคนนั้นออก','ลืมคำของเพื่อน เลือกชื่อตัวเองแล้วกดขอดูอีกครั้งได้ เหลือคนสุดท้ายคือผู้ชนะ']},
+{id:'qa',name:'การ์ดคำถาม',tag:'ฉันไม่เคย ใครมีแนวโน้ม จริงหรือกล้า',min:2,max:12,
+ art:art('#1fa3a3','<rect x="52" y="24" width="60" height="84" rx="9" fill="#ffd23f" transform="rotate(-12 82 66)"/><rect x="88" y="22" width="60" height="84" rx="9" fill="#fff" transform="rotate(8 118 64)"/><path d="M106 52q2-14 15-12t10 15q-3 7-11 10v7" fill="none" stroke="#e2402c" stroke-width="8" stroke-linecap="round" transform="rotate(8 118 64)"/><circle cx="118" cy="87" r="5" fill="#e2402c"/>'),
+ how:['ฉันไม่เคย: อ่านการ์ด ใครเคยทำพับนิ้ว 1 นิ้ว หมด 5 นิ้วก่อนแพ้','ใครมีแนวโน้มที่สุด: นับ 3 แล้วชี้คนที่ใช่พร้อมกัน','จริงหรือกล้า: ผลัดกันทีละคน เลือกตอบความจริงหรือทำภารกิจ','ข้อไหนไม่สบายใจ กดเปลี่ยนการ์ดได้เสมอ']},
+{id:'uc',name:'Undercover',tag:'คำเกือบเหมือน จับคนแปลกพวก',min:3,max:12,
+ art:art('#ffb3c1','<circle cx="100" cy="72" r="44" fill="#fff"/><path d="M100 28a44 44 0 0 1 0 88z" fill="#2a0a10"/><path d="M58 62q20-16 38 2q-6 16-20 14t-18-16z" fill="#2a0a10"/><path d="M142 62q-20-16-38 2q6 16 20 14t18-16z" fill="#ffd23f"/><path d="M80 94q20 14 40 0" fill="none" stroke="#e2402c" stroke-width="6" stroke-linecap="round"/>'),
+ how:['ทุกคนเปิดดูคำของตัวเองทีละคน สายลับได้คำใกล้เคียง และไม่รู้ตัวว่าเป็นสายลับ','ผลัดกันใบ้คำของตัวเองคนละ 1 คำหรือวลีสั้น','ชี้โหวตพร้อมกัน แล้วกดชื่อคนที่โดนโหวต เว็บเฉลยบทให้','Mr. White ไม่มีคำ ถ้าโดนโหวตออกได้พิมพ์ทายคำ 1 ครั้ง ถูกคือชนะ']},
+{id:'spy',name:'Spyfall',tag:'ใครไม่รู้ว่าเราอยู่ที่ไหน',min:4,max:12,
+ art:art('#ffd23f','<path d="M0 130q100-60 200 0z" fill="#2a0a10"/><path d="M66 60h68v28q-34 40-68 0z" fill="#ffe3cf"/><path d="M40 58q60 20 120 0q-14-10-28-12l-6-26q-26-10-52 0l-6 26q-14 2-28 12z" fill="#2a0a10"/><path d="M69 38q31 10 62 0l2 9q-33 11-66 0z" fill="#e2402c"/><rect x="70" y="68" width="26" height="15" rx="6" fill="#2a0a10"/><rect x="104" y="68" width="26" height="15" rx="6" fill="#2a0a10"/><path d="M94 74h12" stroke="#2a0a10" stroke-width="4"/>'),
+ how:['ทุกคนรู้สถานที่และมีอาชีพ ยกเว้นสปาย','ผลัดกันถามใครก็ได้ 1 คำถาม คนตอบเป็นคนถามต่อ ห้ามถามกลับคนเดิมทันที','มั่นใจแล้วกดชี้ตัวสปาย เว็บเฉลยว่าถูกไหม ผิดคือสปายชนะ','สปายหยุดเกมทายสถานที่ได้ทุกเมื่อ ทายถูกคือชนะ']},
+{id:'ww',name:'Werewolf',tag:'กลางคืนล่า กลางวันโหวต',min:5,max:12,
+ art:art('#5b2a86','<circle cx="142" cy="44" r="30" fill="#ffe9b0"/><path d="M0 130v-22q50-22 100-8t100-4v34z" fill="#2a0a10"/><path d="M52 112L58 36l24 22h22l24-22l6 76q-40 26-82 0z" fill="#6d6a80"/><path d="M93 58h11l24-22l6 76q-20 13-41 13z" fill="#4b4860"/><path d="M70 74l16 7l-13 5zM116 74l-16 7l13 5z" fill="#ffd23f"/><path d="M80 100h26l-13 14z" fill="#2a0a10"/>'),
+ how:['ไม่ต้องมีคนคุมเกม กลางคืนส่งมือถือวนทุกคนที่ยังอยู่ ทุกคนกดเหมือนกันหมด จึงดูไม่ออกว่าใครเป็นใคร','หมาป่าเลือกเหยื่อ หมอเลือกคนที่จะช่วย หมอดูส่องบทแล้วเว็บตอบความจริง','ถ้ามีหมาป่าหลายตัว ใช้ตัวเลือกของหมาป่าคนสุดท้าย','เช้ามาคุยแล้วโหวต คนที่ออกเว็บเฉลยบทเอง จึงโกหกตอนตายไม่ได้','หมาป่าหมด ชาวบ้านชนะ หมาป่าเท่าคนที่เหลือ หมาป่าชนะ']},
+{id:'av',name:'Avalon',tag:'ภารกิจลับ มีคนทรยศ',min:5,max:10,
+ art:art('#1c56c9','<path d="M0 130q100-44 200 0z" fill="#123a8c"/><path d="M58 130q4-34 42-36t42 36z" fill="#8f8a99"/><path d="M100 94q38 2 42 36h-42z" fill="#6b6675"/><path d="M92 40h8v62h-8z" fill="#fff"/><path d="M100 40h8v62h-8z" fill="#c9d3ea"/><rect x="72" y="32" width="56" height="10" rx="5" fill="#ffd23f"/><rect x="95" y="12" width="10" height="22" fill="#e2402c"/><circle cx="100" cy="11" r="8" fill="#ffd23f"/>'),
+ how:['ฝ่ายดีต้องทำภารกิจสำเร็จ 3 ครั้ง ฝ่ายร้ายต้องทำล่ม 3 ครั้ง ไม่มีใครตกรอบ','หัวหน้าเลือกทีม ทุกคนชูนิ้วโป้งโหวตพร้อมกัน เกินครึ่งคือผ่าน ไม่ผ่านติดกัน 5 ครั้งฝ่ายร้ายชนะ','คนในทีมกดผลลับทีละคน ฝ่ายดีกดล่มไม่ได้ เว็บล็อกให้','Merlin รู้ตัวคนร้าย แต่ต้องใบ้แบบเนียน ถ้าฝ่ายดีครบ 3 แล้วนักฆ่าชี้ตัว Merlin ถูก ฝ่ายร้ายพลิกชนะ']},
+{id:'cn',name:'ใบ้คำสองทีม',tag:'แนว Codenames ใบ้คำเดียวทายหลายคำ',min:4,max:12,
+ art:art('#fbeedd',[['#c81e3a',14,14],['#cbb9a4',74,14],['#1c56c9',134,14],['#1c56c9',14,50],['#17070a',74,50],['#c81e3a',134,50],['#cbb9a4',14,86],['#c81e3a',74,86],['#1c56c9',134,86]].map(([c,x,y])=>`<rect x="${x}" y="${y+4}" width="52" height="28" rx="6" fill="#d9c3a6"/><rect x="${x}" y="${y}" width="52" height="28" rx="6" fill="${c}"/><path d="M${x+12} ${y+14}h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`).join('')),
+ how:['แบ่ง 2 ทีม หัวหน้าทีมเท่านั้นที่เห็นว่าคำไหนเป็นของทีมไหน','หัวหน้าใบ้ 1 คำ กับจำนวนคำที่เกี่ยว เช่น "ทะเล 3"','ลูกทีมเลือกคำบนกระดาน ทายได้มากสุดจำนวนที่ใบ้ + 1','โดนคำของอีกทีมหรือคำกลางคือหมดตา โดนคำดำคือแพ้ทันที เปิดครบก่อนชนะ']}];
+const PAIRS='ชาเย็น/กาแฟเย็น|ส้มตำ/ยำวุ้นเส้น|หมูกระทะ/ชาบู|ทะเล/น้ำตก|แมว/เสือ|ครู/ติวเตอร์|รถไฟฟ้า/รถเมล์|ผี/แวมไพร์|กีตาร์/อูคูเลเล่|พิซซ่า/แฮมเบอร์เกอร์|แฟนเก่า/คนคุย|ฝน/หิมะ|TikTok/YouTube|หมอ/พยาบาล|ตำรวจ/ทหาร|ไอติม/บิงซู|เซเว่น/โลตัส|แว่นตา/คอนแทคเลนส์|ฟุตบอล/ฟุตซอล|วันเกิด/ปีใหม่|นอนกลางวัน/สลบ|หมอนข้าง/ตุ๊กตา|กระเป๋าตังค์/กระเป๋าเป้|ลิฟต์/บันไดเลื่อน|โรงหนัง/คอนเสิร์ต|เบียร์/ไวน์|ข้าวมันไก่/ข้าวหมูแดง|มาม่า/ก๋วยเตี๋ยว|สระว่ายน้ำ/อ่างอาบน้ำ|หมา/หมาป่า|ช็อกโกแลต/โกโก้|ร่ม/เสื้อกันฝน|แต่งงาน/หมั้น|เครื่องบิน/เฮลิคอปเตอร์|พัดลม/แอร์|ลิปสติก/บลัชออน|หูฟัง/ลำโพง|ทุเรียน/ขนุน|สอบ/สัมภาษณ์งาน|ไข่ดาว/ไข่เจียว|ผีเสื้อ/แมลงปอ|ซูเปอร์แมน/แบทแมน|ดาว/พระจันทร์|จักรยาน/มอเตอร์ไซค์|เค้ก/โดนัท|ยุง/แมลงวัน|หมอดู/นักมายากล|ค่ายลูกเสือ/แคมป์ปิ้ง'.split('|').map(x=>x.split('/'));
+const PLACES=Object.fromEntries(`เครื่องบิน:นักบิน,แอร์โฮสเตส,ผู้โดยสารชั้นธุรกิจ,เด็กร้องไห้,คนเมาเครื่อง,ช่างเครื่อง,คนนั่งริมหน้าต่าง,นักท่องเที่ยว
+โรงพยาบาล:หมอ,พยาบาล,คนไข้,ญาติคนไข้,เภสัชกร,หมอฟัน,รปภ.,แม่บ้าน
+โรงเรียน:ครู,ผอ.,นักเรียนหลังห้อง,หัวหน้าห้อง,ภารโรง,แม่ค้าโรงอาหาร,ครูฝ่ายปกครอง,ผู้ปกครอง
+ร้านหมูกระทะ:เจ้าของร้าน,เด็กเสิร์ฟ,คนล้างเตา,ลูกค้ากินคุ้ม,นักร้องร้าน,แคชเชียร์,คนมาเดต,คนรอคิว
+ชายหาด:ไลฟ์การ์ด,คนขายไอติม,นักเซิร์ฟ,คนอาบแดด,เด็กก่อทราย,ช่างภาพ,คนให้เช่าร่ม,ชาวประมง
+วัด:พระ,เณร,คนมาทำบุญ,มัคนายก,คนขายดอกไม้,นักท่องเที่ยว,คนขอหวย,แม่ครัว
+สวนสัตว์:คนเลี้ยงสัตว์,สัตวแพทย์,เด็กทัศนศึกษา,คนขายตั๋ว,ช่างภาพ,คนขายลูกโป่ง,นักวิจัย,คนหลงทาง
+โรงหนัง:คนฉายหนัง,คนขายป๊อปคอร์น,คนตรวจตั๋ว,คู่รัก,คนนอนหลับ,คนคุยโทรศัพท์,นักวิจารณ์,แม่บ้าน
+คาสิโน:ดีลเลอร์,นักพนัน,รปภ.,บาร์เทนเดอร์,คนหมดตัว,ผู้จัดการ,คนนับไพ่,นักร้อง
+ตลาดนัด:แม่ค้าเสื้อผ้า,คนขายลูกชิ้น,คนต่อราคา,คนเก็บค่าที่,นักดนตรี,ขโมย,คนโบกรถ,คนเดินเล่น
+รถไฟฟ้า:คนขับ,รปภ.,นักเรียน,พนักงานออฟฟิศ,นักท่องเที่ยว,คนหลงสถานี,คนยืนหลับ,คนท้อง
+สถานีตำรวจ:ตำรวจ,ผู้กำกับ,ผู้ต้องหา,ทนาย,คนมาแจ้งความ,นักข่าว,พยาน,ญาติผู้ต้องหา
+โรงแรม:พนักงานต้อนรับ,แม่บ้าน,เชฟ,แขกวีไอพี,คนยกกระเป๋า,คู่ฮันนีมูน,ผู้จัดการ,คนลืมกุญแจ
+ยิม:เทรนเนอร์,คนเล่นกล้าม,มือใหม่,ครูโยคะ,คนถ่ายเซลฟี่,พนักงานขายคอร์ส,นักมวย,แม่บ้าน
+สวนสนุก:คนคุมเครื่องเล่น,มาสคอต,เด็กหลงทาง,คนกลัวความสูง,คนขายตั๋ว,คนเล่นบ้านผีสิง,ช่างซ่อม,ผู้ปกครอง
+ค่ายทหาร:นายพล,ทหารเกณฑ์,พ่อครัว,หมอทหาร,ครูฝึก,พลซุ่มยิง,ช่างเครื่อง,ทหารยาม
+เรือดำน้ำ:กัปตัน,คนดูเรดาร์,พ่อครัว,ช่างเครื่อง,นักประดาน้ำ,หมอ,ลูกเรือใหม่,พลยิงตอร์ปิโด
+สถานีอวกาศ:ผู้บัญชาการ,นักวิทยาศาสตร์,วิศวกร,นักบิน,นักท่องอวกาศ,หมอ,เอเลี่ยนปลอมตัว,คนซ่อมแผงโซลาร์
+งานแต่งงาน:เจ้าบ่าว,เจ้าสาว,เพื่อนเจ้าสาว,พิธีกร,ช่างภาพ,แฟนเก่า,ญาติผู้ใหญ่,คนมากินโต๊ะจีน
+คอนเสิร์ต:นักร้อง,มือกลอง,แฟนคลับ,การ์ด,คนคุมเสียง,ผู้จัดการวง,คนขายแท่งไฟ,คนโดนเบียด
+ร้านเซเว่น:แคชเชียร์,ผู้จัดการ,คนซื้อแซนด์วิช,คนจ่ายบิล,เด็กซื้อขนม,คนส่งของ,คนมาตากแอร์,ไรเดอร์
+กองถ่ายหนัง:ผู้กำกับ,พระเอก,นางเอก,ตากล้อง,สตันต์แมน,ช่างแต่งหน้า,ตัวประกอบ,คนถือไมค์
+สนามบิน:เจ้าหน้าที่ตม.,คนตกเครื่อง,คนขับแท็กซี่,พนักงานเช็กอิน,สุนัขดมกลิ่น,ไกด์ทัวร์,คนมารับเพื่อน,คนขายประกัน
+ร้านตัดผม:ช่างตัดผม,เด็กสระผม,ลูกค้าขี้บ่น,คนทำสีผม,เจ้าของร้าน,คนรอคิว,ช่างทำเล็บ,ลูกค้าประจำ`.split('\n').map(l=>{const[a,b]=l.split(':');return[a,b.split(',')]}));
+const PLP={'ทั่วไป':PLACES,...PLACES2};PLP['คละทุกหมวด']=Object.assign({},...Object.values(PLP));
+const PAP={'คละทุกหมวด':[...PAIRS,...Object.values(PAIRS2).flat()],'ทั่วไป':PAIRS,...PAIRS2};
+const CHP={...CHA,'คละทุกหมวด':[...new Set(Object.values(CHA).flat())]};
+const PACK={spy:['ทั่วไป',...Object.keys(PLACES2),'คละทุกหมวด'],uc:Object.keys(PAP),qa:['ฉันไม่เคย','ใครมีแนวโน้มที่สุด','จริงหรือกล้า']};
+const pk=()=>PACK[S.id]?.includes(S.pk[S.id])?S.pk[S.id]:PACK[S.id]?.[0];
+const fresh=a=>{let p=a.filter(x=>!S.used.includes(x));if(!p.length){S.used=S.used.filter(x=>!a.includes(x));p=a}return shuf(p)};
+const chips=(a,list,now)=>`<div class="chips">${list.map(x=>btn(a,x,'',x,`aria-pressed="${x===now}"`)).join('')}</div>`;
+const WORDS='ช้าง แมว งู ปลา ไก่ เต่า ลิง เสือ มังกร ผี ทะเล ภูเขา ป่า แม่น้ำ เกาะ ฝน หิมะ ไฟ ลม ดาว พระจันทร์ ดวงอาทิตย์ ทราย หิน ทอง เพชร เงิน ธนาคาร โจร ตำรวจ หมอ ครู ทหาร กษัตริย์ เจ้าหญิง นินจา หุ่นยนต์ จรวด เครื่องบิน รถไฟ เรือ จักรยาน ล้อ สะพาน ถนน บ้าน ปราสาท วัด โรงเรียน ตลาด โรงหนัง ห้องน้ำ เตียง โต๊ะ ประตู กุญแจ กระจก หน้าต่าง โคมไฟ นาฬิกา โทรศัพท์ กล้อง ทีวี เกม บอล ไพ่ ดาบ ปืน ระเบิด โล่ หมวก รองเท้า แหวน แว่น กระเป๋า ร่ม กล้วย แตงโม ทุเรียน มะม่วง ข้าว ไข่ พริก เกลือ น้ำตาล เค้ก ไอติม กาแฟ นม เหล้า ชา หัวใจ มือ ตา ฟัน เลือด กระดูก สมอง เพลง กลอง กีตาร์ เต้น หนังสือ ดินสอ แผนที่ จดหมาย ของขวัญ ความรัก ความฝัน สงคราม กฎหมาย ยา ไวรัส แม่มด สปาย ซอมบี้ อียิปต์ ญี่ปุ่น อวกาศ สนามบิน โรงแรม แคมป์ ต้นไม้ ดอกไม้ ผึ้ง แมงมุม ฉลาม นก ขนนก น้ำแข็ง สระ บันได ลิฟต์ โรงงาน น้ำมัน แม่เหล็ก'.split(' ');
+const QS={5:[2,3,2,3,3],6:[2,3,4,3,4],7:[2,3,3,4,4],8:[3,4,4,5,5]};
+const WWR={w:'หมาป่า',s:'หมอดู',d:'หมอ',h:'นักล่า',v:'ชาวบ้าน'},UCR={c:'ชาวเมือง',u:'สายลับ',m:'Mr. White'};
+const AVR={merlin:'Merlin',perc:'Percival',good:'อัศวินฝ่ายดี',ass:'นักฆ่า',morg:'Morgana',evil:'สมุนฝ่ายร้าย'},EVIL=['ass','morg','evil'];
+const TEAM={r:'ทีมแดง',b:'ทีมน้ำเงิน'};
+
+let S={v:'home',names:Array.from({length:8},(_,i)=>'คนที่ '+(i+1)),opt:{},pk:{},used:[],g:null},drawn=0,quit=0,rang=0;
+const game=()=>GAMES.find(x=>x.id===S.id),g=()=>S.g,nm=i=>esc(S.g.p[i]);
+const alive=()=>g().p.map((_,i)=>i).filter(i=>g().live[i]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const btn=(a,t,c='',v='',d='')=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}" ${d}>${t}</button>`;
+const picks=(list,multi)=>`<div class="pick">${list.map(i=>btn(multi?'tog':'sel',nm(i),'',i,`aria-pressed="${multi?g().team.includes(i):g().sel===i}"`)).join('')}</div>`;
+const okBtn=(a,t)=>btn(a,t,'go','',g().sel==null?'disabled':'');
+const top=t=>`<div class="top"><h3>${t}</h3>${btn('quit','ออกจากเกม')}</div>`;
+
+/* settings */
+const LIM={
+ uc:(n,o={})=>{const w=n>=5?Math.min(1,o.m??(n>=6?1:0)):0;return{u:['สายลับ',1,Math.max(1,Math.floor((n-1)/2)-w),n<7?1:n<10?2:3],m:['Mr. White',0,n>=5?1:0,n>=6?1:0]}},
+ spy:n=>({s:['จำนวนสปาย',1,n>=7?2:1,1],t:['เวลา (นาที)',4,12,8]}),
+ ww:n=>({w:['หมาป่า',1,Math.max(1,Math.floor((n-1)/3)),n<7?1:n<10?2:3],d:['หมอ',0,1,1],h:['นักล่า',0,1,n>=8?1:0],k:['คืนแรกมีคนตาย',0,1,0],t:['เวลาคุยกลางวัน (นาที)',1,8,4]}),
+ av:n=>({p:['เพิ่ม Percival + Morgana',0,1,n>=7?1:0]}),cn:()=>({}),fb:()=>({}),qa:()=>({}),
+ ch:()=>({s:['เวลา (วินาที)',30,120,30,30],r:['เล่นคนละกี่ตา',1,3,1]})};
+const opts=()=>{const n=S.names.length,o=S.opt[S.id]||{},r={};for(const[k,[,lo,hi,df]]of Object.entries(LIM[S.id](n,o)))r[k]=Math.min(hi,Math.max(lo,o[k]??df));return r};
+
+/* pass-the-phone engine */
+const pass=(q,sec,then)=>Object.assign(g(),{q,qi:0,open:false,pick:null,sel:null,sec,then}),goPass=(...a)=>{pass(...a);S.v='pass'};
+const end=(title,text)=>{g().res={title,text};S.v='end'};
+
+const START={
+ uc(n,o){const all=PAP[pk()],key=fresh(all.map(p=>p.join('/')))[0],p=key.split('/');S.used.push(key);const w=rnd(2)?p:[p[1],p[0]];
+  const roles=shuf([...Array(o.u).fill('u'),...Array(o.m).fill('m'),...Array(n-o.u-o.m).fill('c')]);
+  Object.assign(g(),{roles,w,round:0});goPass([...Array(n).keys()],'uc','ucRound')},
+ spy(n,o){const P=PLP[pk()],list=Object.keys(P),key=fresh(list.map(x=>'@'+x))[0],place=key.slice(1),jobs=shuf(P[place]);S.used.push(key);
+  const roles=shuf([...Array(o.s).fill('s'),...Array(n-o.s).fill('c')]);let j=0;
+  Object.assign(g(),{roles,place,list,jobs:roles.map(r=>r==='s'?'':jobs[j++%jobs.length]),mins:o.t});goPass([...Array(n).keys()],'spy','spyGo')},
+ ww(n,o){const s=[...Array(o.w).fill('w'),'s',...(o.d?['d']:[]),...(o.h?['h']:[])];
+  Object.assign(g(),{roles:shuf([...s,...Array(n-s.length).fill('v')]),night:0,kill0:o.k,mins:o.t,prot:null});THEN.wwNight()},
+ av(n,o){const e=n<7?2:n<10?3:4,ev=['ass',...(o.p?['morg']:[])],gd=['merlin',...(o.p?['perc']:[])];
+  while(ev.length<e)ev.push('evil');while(gd.length<n-e)gd.push('good');
+  Object.assign(g(),{roles:shuf([...ev,...gd]),lead:rnd(n),quests:[],rej:0,team:[]});goPass([...Array(n).keys()],'av','avTeam')},
+ ch(n,o){Object.assign(g(),{ti:0,rounds:o.r,secs:o.s,sc:Array(n).fill(0),cat:null});S.v='chReady'},
+ fb(n){Object.assign(g(),{fw:shuf(FORBID).slice(0,n),msg:''});goPass([...Array(n).keys()],'fb','fbTalk')},
+ qa(n){Object.assign(g(),{ti:0,mode:pk(),kind:null,card:null});if(pk()!=='จริงหรือกล้า')qaDraw(pk());S.v='qa'},
+ cn(n){const ord=shuf([...Array(n).keys()]),h=Math.ceil(n/2),f=rnd(2)?'r':'b',o=f==='r'?'b':'r';
+  const c=shuf([...Array(9).fill(f),...Array(8).fill(o),...Array(7).fill('n'),'x']);
+  Object.assign(g(),{teams:{r:ord.slice(0,h),b:ord.slice(h)},turn:f,num:2,msg:'',cards:shuf(WORDS).slice(0,25).map((w,i)=>({w,c:c[i],o:false}))});S.v='cnTeams'}};
+
+const ucWin=()=>{const l=alive().map(i=>g().roles[i]),c=l.filter(r=>r==='c').length;
+ if(l.length===c)return end('ชาวเมืองชนะ!','จับคนแปลกพวกได้ครบทุกคน'),1;
+ if(c<=1)return end('ฝ่ายแฝงตัวชนะ!','ชาวเมืองเหลือไม่พอจะโหวตแล้ว'),1};
+const wwWin=()=>{const l=alive().map(i=>g().roles[i]),w=l.filter(r=>r==='w').length;
+ if(!w)return end('ชาวบ้านชนะ!','กำจัดหมาป่าหมดหมู่บ้านแล้ว'),1;
+ if(w>=l.length-w)return end('หมาป่าชนะ!','หมาป่ามีจำนวนเท่าคนที่เหลือแล้ว'),1};
+const clock=m=>Object.assign(g(),{end:Date.now()+m*6e4,left:null});
+const cnNext=m=>{const G=g();G.turn=G.turn==='r'?'b':'r';G.msg=m;THEN.cnCap()};
+const left=c=>g().cards.filter(x=>x.c===c&&!x.o).length;
+
+const qaDraw=k=>{const G=g();G.kind=k;const c=fresh(ASK[k].map(x=>k+'|'+x))[0];S.used.push(c);G.card=c.slice(k.length+1)};
+const left0=()=>Math.max(0,g().left??g().end-Date.now());
+const chWho=()=>g().ti%g().p.length;
+const chMore=()=>{const G=g(),a=CHP[G.cat].filter(w=>!G.log.some(l=>l[0]===w));if(!a.length)return 0;G.word=fresh(a)[0];S.used.push(G.word);return 1};
+const chDone=()=>{const G=g(),m=Math.max(...G.sc),w=G.p.map((_,i)=>i).filter(i=>G.sc[i]===m);end(m?w.length>1?'เสมอกัน!':nm(w[0])+' ชนะ!':'ยังไม่มีใครได้คะแนน',m?`${w.map(nm).join(', ')} ทายถูก ${m} คำ`:'ลองหมวดที่ง่ายกว่านี้ดู')};
+/* tilt: 1 = จอหงายขึ้นฟ้า (เงย), -1 = จอคว่ำลงพื้น (ก้ม), 0 = ตั้งตรง ใช้ได้ทั้งแนวตั้งและแนวนอน */
+let tilt='off',perm=null,granted=false,armed=false,runs=0,hitAt=0,ear=false,wait=0;
+const ready=()=>{if(S.v==='chReady')draw()};
+const onTilt=e=>{if(e.beta==null||e.gamma==null)return;const k=Math.PI/180,u=Math.cos(e.beta*k)*Math.cos(e.gamma*k),a=Math.abs(u);
+ if(tilt!=='on'){tilt='on';clearTimeout(wait);ready()}
+ if(S.v!=='chPlay'||document.getElementById('cd')||!left0()){armed=false;runs=0;return}
+ if(a<.4){armed=true;runs=0;return}
+ if(!armed||a<.64){runs=0;return}
+ if(++runs<2)return;armed=false;runs=0;try{navigator.vibrate?.(60)}catch{}if(!A.chHit(u>0?1:0))draw()};
+const hear=()=>{if(!ear){ear=true;addEventListener('deviceorientation',onTilt)}},listen=()=>{hear();clearTimeout(wait);wait=setTimeout(()=>{if(tilt!=='on'){tilt='none';ready()}},2000)};
+const askTilt=async()=>{tilt='wait';ready();const M=window.DeviceMotionEvent,ask=()=>M?.requestPermission?.();
+ try{if(perm&&!granted)await perm.request(['motion'])}catch{}try{await ask()}catch{}listen()};
+let ac;const beep=(f,d=.12)=>{try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),v=ac.createGain();v.gain.value=.15;o.frequency.value=f;o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const THEN={
+ fbTalk(){g().sel=null;S.v='fbTalk'},
+ ucRound(){const G=g(),a=alive(),st=a.filter(i=>G.roles[i]!=='m'),s=a.indexOf(st[rnd(st.length)]);G.ord=[...a.slice(s),...a.slice(0,s)];G.round++;G.sel=null;S.v='ucTalk'},
+ spyGo(){clock(g().mins);g().first=rnd(g().p.length);S.v='spyTalk'},
+ wwNight(){const G=g();G.night++;G.kill=null;G.save=null;goPass(alive(),'ww','wwDawn')},
+ wwDawn(){const G=g();G.prot=G.save;G.died=G.kill!=null&&G.kill!==G.save?[G.kill]:[];G.saved=G.kill!=null&&G.kill===G.save;G.died.forEach(i=>G.live[i]=false);G.when='dawn';S.v='wwDead'},
+ avTeam(){g().team=[];S.v='avTeam'},
+ avQuest(){const G=g(),n=G.p.length,k=G.quests.length,f=G.votes.filter(x=>x).length,need=k===3&&n>=7?2:1;G.quests.push({f,n:G.team.length,win:f<need});S.v='avRes'},
+ cnCap(){const G=g();goPass([G.teams[G.turn][0]],'cn','cnGuess')},
+ cnGuess(){const G=g();G.tries=G.num+1;G.msg='';G.sel=null;S.v='cnBoard'}};
+
+const shut=(t='จำแล้ว ปิดจอ')=>btn('next',t,'go');
+const SEC={
+ fb:i=>`<p>คำต้องห้ามของเพื่อน จำไว้แล้วหลอกให้เขาพูด</p><table class="roles">${alive().filter(j=>j!==i).map(j=>`<tr><td>${nm(j)}</td><td><b>${esc(g().fw[j])}</b></td></tr>`).join('')}</table><p>คำของคุณเอง ถามใครก็ไม่มีใครบอก</p>${shut()}`,
+ uc:i=>{const r=g().roles[i];return r==='m'?`<p>คุณไม่มีคำ</p><div class="word">Mr. White</div><p>ฟังคนอื่นใบ้ แล้วเนียนให้เหมือนรู้คำ</p>${shut()}`:`<p>คำของคุณคือ</p><div class="word">${esc(g().w[r==='u'?1:0])}</div><p>คุณอาจเป็นสายลับก็ได้ ลองฟังคำใบ้ของคนอื่นดู</p>${shut()}`},
+ spy:i=>g().roles[i]==='s'?`<p>คุณคือ</p><div class="word">สปาย</div><p>${g().roles.filter(r=>r==='s').length>1?'สปายอีกคนคือ '+g().roles.map((r,j)=>r==='s'&&j!==i?nm(j):'').filter(Boolean).join(', ')+' ':''}ถามและตอบให้เนียน แล้วเดาให้ได้ว่าทุกคนอยู่ที่ไหน</p>${shut()}`:`<p>ทุกคนอยู่ที่</p><div class="word">${esc(g().place)}</div><p>คุณเป็น <b>${esc(g().jobs[i])}</b></p>${shut()}`,
+ ww(i){const G=g(),r=G.roles[i],mates=alive().filter(j=>j!==i&&G.roles[j]==='w'),hunt=r==='w'&&(G.night>1||G.kill0);
+  const say={w:(mates.length?'พวกเดียวกัน: '+mates.map(nm).join(', ')+'<br>':'คุณเป็นหมาป่าตัวเดียว<br>')+(hunt?'เลือกเหยื่อคืนนี้'+(G.kill!=null?` (เพื่อนเลือก ${nm(G.kill)} ไว้ ตัวเลือกสุดท้ายมีผล)`:''):'คืนนี้ยังไม่ฆ่า แตะชื่อใครก็ได้ให้ดูเนียน'),s:'เลือกคนที่จะส่องบท',d:'เลือกคนที่จะช่วยคืนนี้ ห้ามซ้ำคนเดิมสองคืนติด',h:'ถ้าคุณตายจะยิงใครก็ได้ 1 คน<br>ตอนนี้แตะชื่อคนที่สงสัย (ไม่มีผล)',v:'แตะชื่อคนที่สงสัย (ไม่มีผล แค่ให้ทุกคนใช้เวลาเท่ากัน)'}[r];
+  const list=alive().filter(j=>r==='d'?j!==G.prot:r==='w'?G.roles[j]!=='w':j!==i);
+  if(G.pick!=null)return`<div class="word">${r==='s'?nm(G.pick)+(G.roles[G.pick]==='w'?' เป็นหมาป่า':' ไม่ใช่หมาป่า'):'บันทึกแล้ว'}</div>${shut('ปิดจอ')}`;
+  return`<div class="word">${WWR[r]}</div><p>${say}</p>${picks(list)}${okBtn('wwPick','ยืนยัน')}`},
+ av(i){const G=g(),r=G.roles[i],who=f=>G.roles.map((x,j)=>j!==i&&f(x)?nm(j):'').filter(Boolean).join(', ');
+  const say=r==='merlin'?'ฝ่ายร้ายคือ <b>'+who(x=>EVIL.includes(x))+'</b><br>ช่วยฝ่ายดีแบบเนียน อย่าให้นักฆ่ารู้ตัว':r==='perc'?'หนึ่งในนี้คือ Merlin ตัวจริง อีกคนคือ Morgana: <b>'+who(x=>x==='merlin'||x==='morg')+'</b>':r==='good'?'หาให้เจอว่าใครทำภารกิจล่ม':'พวกเดียวกัน: <b>'+who(x=>EVIL.includes(x))+'</b>'+(r==='ass'?'<br>ถ้าฝ่ายดีชนะครบ 3 คุณได้ชี้ตัว Merlin':r==='morg'?'<br>Percival เห็นคุณปนกับ Merlin':'');
+  return`<p>${EVIL.includes(r)?'ฝ่ายร้าย':'ฝ่ายดี'}</p><div class="word">${AVR[r]}</div><p>${say}</p>${shut()}`},
+ quest:i=>`<p>คุณคือ ${AVR[g().roles[i]]}</p><h2>ภารกิจนี้จะให้เป็นยังไง</h2>${btn('avCard','สำเร็จ','go',0)}${btn('avCard',EVIL.includes(g().roles[i])?'ทำให้ล่ม':'ทำให้ล่ม (ฝ่ายดีกดไม่ได้)','dark',1,EVIL.includes(g().roles[i])?'':'disabled')}`,
+ cn(){const G=g();return`<h3>เฉลยสำหรับหัวหน้า${TEAM[G.turn]}</h3><div class="grid">${G.cards.map(c=>`<div class="${c.c}${c.o?' o':''}">${c.w}<small>${{r:'แดง',b:'น้ำเงิน',n:'กลาง',x:'ห้ามแตะ'}[c.c]}</small></div>`).join('')}</div><p>คิดคำใบ้ 1 คำ แล้วตั้งจำนวนคำที่เกี่ยว</p><div class="step">${btn('num','−','',-1,'aria-label="ลด"')}<b>${G.num}</b>${btn('num','+','',1,'aria-label="เพิ่ม"')}</div>${shut('ปิดเฉลย แล้วพูดคำใบ้')}`}};
+
+const rolesTable=()=>{const G=g(),R={uc:UCR,ww:WWR,av:AVR,spy:{s:'สปาย',c:''}}[S.id];return`<table class="roles">${G.p.map((_,i)=>`<tr class="${G.live[i]?'':'out'}"><td>${nm(i)}${G.live[i]?'':' (ออก)'}</td><td><b>${esc(R[G.roles[i]]||G.jobs[i])}</b></td></tr>`).join('')}</table>`};
+const qRow=()=>{const G=g(),n=G.p.length,k=G.quests.length;return`<div class="q">${QS[Math.min(8,n)].map((s,i)=>{const q=G.quests[i];return`<div class="${q?q.win?'w':'l':i===k?'now':''}"><b>${s}</b>${q?q.win?'สำเร็จ':'ล่ม':i===3&&n>=7?'ล่มต้อง 2':'คน'}</div>`}).join('')}</div>`};
+const clockUI=()=>`<div class="time" id="t" role="timer">0:00</div>${btn('pause',g().left!=null?'เดินเวลาต่อ':'หยุดเวลา','line')}`;
+
+const V={
+ chReady(){const G=g(),i=chWho(),n=G.p.length;return top(`ตาที่ ${G.ti+1} จาก ${n*G.rounds}`)+`<div class="box"><p>ตาของ</p><h2>${nm(i)}</h2><h3>เลือกหมวด</h3>${chips('cat',Object.keys(CHP),G.cat)}</div>${tilt==='on'?'<p class="note">โหมดเอียงพร้อมแล้ว เงยขึ้น = ถูก ก้มลง = ผิด</p>':tilt==='none'?'<p class="note">เปิดโหมดเอียงไม่ได้บนเครื่องหรือแอปนี้ ใช้ปุ่มแทนได้ หรือเปิดลิงก์ใน Chrome / Safari แล้วกดอนุญาต</p>'+btn('tiltOn','ลองเปิดโหมดเอียงอีกครั้ง','line'):btn('tiltOn',tilt==='wait'?'กำลังเปิดโหมดเอียง':'เปิดโหมดเงย = ถูก ก้ม = ผิด','dark','',tilt==='wait'?'disabled':'')}${btn('chGo',G.cat?`เริ่มหมวด ${G.cat}`:'เลือกหมวดก่อน','go','',G.cat?'':'disabled')}${G.ti?btn('chStop','จบเลย ดูคะแนน','line'):''}`},
+ chPlay(){const G=g(),ms=left0();return top(G.cat)+(ms>G.secs*1000?`<div class="cover"><p>แปะหน้าผาก หันจอให้เพื่อน</p><div class="big" id="cd">3</div>${tilt==='on'?'<p>เงยขึ้น = ถูก<br>ก้มลง = ผิด</p>':''}</div>`:`<div class="row"><b class="big" id="t" style="font-size:34px" role="timer"></b><b>ถูก ${G.log.filter(l=>l[1]).length}</b></div><div class="guess${Date.now()-hitAt<300?G.log.at(-1)?.[1]?' ok':' no':''}"><div class="${G.word.length>9?'s':''}">${esc(G.word)}</div></div><div class="hit">${btn('chHit','ผิด','dark',0)}${btn('chHit','ถูก','go',1)}</div>`)},
+ chRes(){const G=g(),k=G.log.filter(l=>l[1]).length;return top('หมดเวลา')+`<div class="box fill" style="flex:none"><p>${nm(chWho())} ทายถูก</p><div class="time">${k}</div><p>คำ</p></div>${G.log.length?`<div class="box"><h3>กดพลาด แตะเพื่อแก้</h3><div class="pick">${G.log.map((l,i)=>btn('flip',`${esc(l[0])}<br><small>${l[1]?'ถูก':'ผิด'}</small>`,'',i,`aria-pressed="${!!l[1]}"`)).join('')}</div></div>`:''}${btn('chNext',G.ti+1<G.p.length*G.rounds?`ส่งต่อให้ ${nm((G.ti+1)%G.p.length)}`:'ดูคะแนนรวม','go')}`},
+ fbTalk:()=>top('คำต้องห้าม')+`${g().msg?`<p class="note">${esc(g().msg)}</p>`:''}<div class="box"><h3>คุยกันได้เลย ใครหลุดพูดคำตัวเอง เลือกชื่อคนนั้น</h3>${picks(alive())}${okBtn('fbOut','หลุดพูดแล้ว ออก')}${btn('fbPeek','ให้คนนี้ดูคำเพื่อนอีกครั้ง','line','',g().sel==null?'disabled':'')}</div>${btn('fbStop','พอแล้ว เฉลยคำทั้งหมด','line')}`,
+ qa(){const G=g(),td=G.mode==='จริงหรือกล้า',how={'ฉันไม่เคย':'ใครเคย พับนิ้ว 1 นิ้ว','ใครมีแนวโน้มที่สุด':'นับ 3 แล้วชี้พร้อมกัน'}[G.mode];
+  return top(G.mode)+`<div class="box fill">${td?`<p>ตาของ</p><h2>${nm(chWho())}</h2>`:`<p>${G.mode==='ฉันไม่เคย'?'ฉันไม่เคย...':'ใครมีแนวโน้มที่จะ...'}</p>`}${G.card?`${td?`<p>${G.kind}</p>`:''}<div class="word">${esc(G.card)}</div><p>${how||''}</p>`:'<p>เลือกความจริงหรือความกล้า</p>'}</div>${G.card?btn('qaNext',td?'เสร็จแล้ว คนต่อไป':'การ์ดต่อไป','go')+btn('qaSkip','เปลี่ยนการ์ด','line'):btn('qaPick','จริง','go','จริง')+btn('qaPick','กล้า','dark','กล้า')}${btn('qaStop','พอแล้ว จบเกม','line')}`},
+ home:()=>`<h1>วงเกมเครื่องเดียว</h1><p>มือถือเครื่องเดียววนกันทั้งวง เว็บแจกบทลับและเฉลยความจริงให้</p>${S.g?btn('resume','เล่นเกมที่ค้างไว้ต่อ','dark'):''}<div class="games">${GAMES.map(x=>btn('game',x.art+`<b>${x.name}</b><small>${x.tag}<br>${x.min}-${x.max} คน</small>`,'',x.id)).join('')}</div>`,
+ setup(){const G=game(),n=S.names.length,o=opts(),L=LIM[S.id](n,o);const bad=n<G.min?`เกมนี้ต้องมีอย่างน้อย ${G.min} คน`:n>G.max?`เกมนี้เล่นได้ไม่เกิน ${G.max} คน`:'';
+  return`<div class="top"><h2>${G.name}</h2>${btn('home','เลือกเกมอื่น')}</div><div class="box"><h3>ใครเล่นบ้าง ${n} คน (เรียงตามที่นั่ง)</h3><div class="names">${S.names.map((x,i)=>`<label><input id="n${i}" data-n="${i}" maxlength="14" value="${esc(x)}" aria-label="ชื่อคนที่ ${i+1}" autocomplete="off">${btn('del','×','',i,`aria-label="ลบ ${esc(x)}"`)}</label>`).join('')}</div>${n<12?btn('add','เพิ่มคน','line'):''}
+  ${Object.entries(L).map(([k,[t,lo,hi]])=>`<div class="row"><span>${t}</span><span class="step">${btn('opt','−','',k+',-1',`aria-label="ลด ${t}" ${o[k]<=lo?'disabled':''}`)}<b>${lo===0&&!/^m|^d|^h/.test(k)?o[k]?'ใช่':'ไม่':o[k]}</b>${btn('opt','+','',k+',1',`aria-label="เพิ่ม ${t}" ${o[k]>=hi?'disabled':''}`)}</span></div>`).join('')}</div>
+  ${PACK[S.id]?`<div class="box"><h3>${S.id==='qa'?'เลือกแบบที่จะเล่น':S.id==='spy'?'ชุดสถานที่':'หมวดคำ'}</h3>${chips('pack',PACK[S.id],pk())}</div>`:''}${bad?`<p class="note">${bad}</p>`:''}<p class="note" id="err" hidden></p>${btn('start','เริ่มเล่น','go','',bad?'disabled':'')}<div class="box"><h3>วิธีเล่น</h3><ol>${G.how.map(x=>`<li>${x}</li>`).join('')}</ol></div>`},
+ pass(){const G=g(),i=G.q[G.qi],t=S.id==='ww'?`คืนที่ ${G.night}`:S.id==='cn'?`${TEAM[G.turn]} ตาใบ้`:game().name;
+  return top(t)+(G.open?`<div class="box fill">${SEC[G.sec](i)}</div>`:`${G.msg?`<p class="note">${esc(G.msg)}</p>`:''}<div class="cover"><p>ส่งมือถือให้</p><div class="big">${nm(i)}</div><p>คนอื่นห้ามมองจอ</p>${btn('open',`ฉันคือ ${nm(i)} เปิดดู`,'go')}<p>${G.qi+1} จาก ${G.q.length}</p></div>`)},
+ ucTalk:()=>top('รอบที่ '+g().round)+`<div class="box"><h3>ใบ้คำตามลำดับนี้</h3><ol>${g().ord.map(i=>`<li>${nm(i)}</li>`).join('')}</ol></div><div class="box"><h3>ครบแล้วชี้โหวตพร้อมกัน ใครโดนมากสุด</h3>${picks(alive())}${okBtn('ucOut','โหวตออก แล้วเฉลยบท')}${btn('ucTie','เสมอ ใบ้ต่ออีกรอบ','line')}</div>`,
+ ucShow(){const G=g(),r=G.roles[G.out];return top('ผลโหวต')+`<div class="box fill"><p>${nm(G.out)} คือ</p><div class="word">${UCR[r]}</div>${r==='m'&&!G.tried?`<p>มีสิทธิ์พิมพ์ทายคำของชาวเมือง 1 ครั้ง</p><input id="guess" data-guess maxlength="30" placeholder="พิมพ์คำที่คิดว่าใช่" aria-label="คำที่ทาย" style="background:#fdeae6;text-align:center" autocomplete="off">${btn('ucGuess','ทายคำนี้','go')}`:`${G.tried?'<p>ทายคำผิด</p>':''}${btn('ucNext','ไปต่อ','go')}`}</div>`},
+ spyTalk:()=>top('ถามตอบ')+`<div class="box fill">${clockUI()}<p><b>${nm(g().first)}</b> ถามก่อน</p></div>${btn('go','ชี้ตัวสปาย','go','spyVote')}${btn('go','สปายขอทายสถานที่','dark','spyGuess')}<div class="box"><h3>สถานที่ทั้งหมดที่เป็นไปได้</h3><ul class="tags">${(g().list||Object.keys(PLACES)).map(x=>`<li>${x}</li>`).join('')}</ul></div>`,
+ spyVote:()=>top('ชี้ตัวสปาย')+`<div class="box"><p>ทั้งวงต้องเห็นตรงกัน ชี้ผิดคือสปายชนะ</p>${picks(alive())}${okBtn('spyOut','ยืนยัน เฉลยเลย')}${btn('go','กลับไปคุยต่อ','line','spyTalk')}</div>`,
+ spyGuess:()=>top('สปายทายสถานที่')+`<div class="box"><p>สปายแสดงตัว แล้วเลือกสถานที่ ทายผิดคือแพ้</p><div class="pick">${(g().list||Object.keys(PLACES)).map(x=>btn('selp',x,'',x,`aria-pressed="${g().sel===x}"`)).join('')}</div>${okBtn('spyTell','ยืนยันคำทาย')}${btn('go','กลับไปคุยต่อ','line','spyTalk')}</div>`,
+ wwDead(){const G=g();return top(G.when==='dawn'?`เช้าวันที่ ${G.night}`:'ผลโหวต')+`<div class="box fill">${G.died.length?G.died.map(i=>`<p>${G.when==='dawn'?'เมื่อคืนคนที่ตายคือ':G.when==='shot'?'นักล่ายิง':'คนที่โดนโหวตออกคือ'}</p><div class="word">${nm(i)}</div><p>บทจริงคือ <b>${WWR[G.roles[i]]}</b></p>`).join(''):`<div class="word">ไม่มีใครตาย</div><p>${G.saved?'หมอช่วยเหยื่อไว้ทัน':G.when==='dawn'&&G.night===1&&!G.kill0?'คืนแรกหมาป่ายังไม่ลงมือ':''}</p>`}${btn('wwOn','ไปต่อ','go')}</div>`},
+ wwShoot:()=>top('นักล่ายิงก่อนตาย')+`<div class="box"><p>${nm(g().died[0])} เลือกยิงได้ 1 คน</p>${picks(alive())}${okBtn('wwShot','ยิง')}</div>`,
+ wwDay:()=>top(`กลางวันที่ ${g().night}`)+`<div class="box fill" style="flex:none">${clockUI()}<p>เหลือ ${alive().length} คน คุยกันว่าใครคือหมาป่า</p></div><div class="box"><h3>ชี้โหวตพร้อมกัน ใครโดนมากสุด</h3>${picks(alive())}${okBtn('wwOut','โหวตออก แล้วเฉลยบท')}${btn('wwSkip','เสมอ ไม่มีใครออก','line')}</div>`,
+ avTeam(){const G=g(),n=QS[Math.min(8,G.p.length)][G.quests.length];return top(`ภารกิจที่ ${G.quests.length+1}`)+qRow()+`${G.rej?`<p class="note">ทีมไม่ผ่านมาแล้ว ${G.rej} จาก 5 ครั้ง</p>`:''}<div class="box"><h3>${nm(G.lead)} เป็นหัวหน้า เลือก ${n} คน</h3>${picks(alive(),1)}<p>เลือกแล้วทุกคนชูนิ้วโป้งขึ้นหรือลงพร้อมกัน</p>${btn('avYes','เกินครึ่งเห็นด้วย ไปทำภารกิจ','go','',G.team.length===n?'':'disabled')}${btn('avNo','ไม่ผ่าน เปลี่ยนหัวหน้า','line','',G.team.length===n?'':'disabled')}</div>`},
+ avRes(){const q=g().quests.at(-1);return top('ผลภารกิจ')+qRow()+`<div class="box fill"><div class="word">${q.win?'ภารกิจสำเร็จ':'ภารกิจล่ม'}</div><p>มีคนกดสำเร็จ ${q.n-q.f} ใบ กดล่ม ${q.f} ใบ</p>${btn('avOn','ไปต่อ','go')}</div>`},
+ avKill:()=>top('โอกาสสุดท้ายของฝ่ายร้าย')+`<div class="box"><p>ฝ่ายดีสำเร็จครบ 3 แล้ว <b>${nm(g().roles.indexOf('ass'))}</b> คือนักฆ่า ฝ่ายร้ายปรึกษากันแล้วชี้ตัว Merlin</p>${picks(alive().filter(i=>!EVIL.includes(g().roles[i])))}${okBtn('avStab','ชี้ตัวคนนี้')}</div>`,
+ cnTeams:()=>top('แบ่งทีม')+['r','b'].map(t=>`<div class="box"><h3>${TEAM[t]} (${left(t)} คำ${g().turn===t?' เริ่มก่อน':''})</h3><p><b>${nm(g().teams[t][0])}</b> เป็นหัวหน้าใบ้คำ</p><p>ลูกทีม: ${g().teams[t].slice(1).map(nm).join(', ')}</p></div>`).join('')+btn('cnMix','สุ่มทีมใหม่','line')+btn('cnGo','ทีมนี้แหละ เริ่ม','go'),
+ cnBoard(){const G=g();return top(`${TEAM[G.turn]} ทาย`)+`<div class="row"><span>แดงเหลือ <b>${left('r')}</b></span><span>ทายได้อีก <b>${G.tries}</b></span><span>น้ำเงินเหลือ <b>${left('b')}</b></span></div>${G.msg?`<p class="note">${esc(G.msg)}</p>`:''}<div class="grid">${G.cards.map((c,i)=>btn('sel',c.w,c.o?c.c:'',i,c.o?'disabled':`aria-pressed="${G.sel===i}"`)).join('')}</div>${okBtn('cnOpen',G.sel==null?'แตะคำที่จะทาย':`เปิดคำว่า ${G.cards[G.sel].w}`)}${btn('cnStop','พอแค่นี้ จบตา','line')}`},
+ end(){const G=g();return`<div class="box fill" style="flex:none"><h1>${G.res.title}</h1><p>${G.res.text}</p></div><div class="box"><h3>${S.id==='ch'?'คะแนน':S.id==='qa'?'เล่นต่อไหม':'เฉลย'}</h3>${S.id==='uc'?`<p>ชาวเมืองได้คำว่า <b>${esc(G.w[0])}</b> สายลับได้คำว่า <b>${esc(G.w[1])}</b></p>`:S.id==='spy'?`<p>สถานที่คือ <b>${esc(G.place)}</b></p>`:''}${S.id==='cn'?`<div class="grid">${G.cards.map(c=>`<div class="${c.c}">${c.w}</div>`).join('')}</div>`:S.id==='ch'?`<table class="roles">${G.p.map((_,i)=>i).sort((a,b)=>G.sc[b]-G.sc[a]).map(i=>`<tr><td>${nm(i)}</td><td><b>${G.sc[i]} คำ</b></td></tr>`).join('')}</table>`:S.id==='fb'?`<table class="roles">${G.p.map((_,i)=>`<tr class="${G.live[i]?'':'out'}"><td>${nm(i)}${G.live[i]?'':' (หลุดพูด)'}</td><td><b>${esc(G.fw[i])}</b></td></tr>`).join('')}</table>`:S.id==='qa'?'<p>เปลี่ยนแบบการ์ดได้ที่ปุ่มตั้งค่า</p>':rolesTable()}</div>${btn('start','เล่นอีกตา คนเดิม','go')}${btn('setup','แก้รายชื่อหรือตั้งค่า','line')}${btn('fin','เลือกเกมอื่น','line')}`}};
+
+const cur=()=>g().q[g().qi];
+const A={
+ tiltOn(){askTilt();return 1},
+ pack(v){S.pk[S.id]=v},cat(v){g().cat=v},
+ chGo(){const G=g();G.log=[];G.left=null;chMore();G.end=Date.now()+3000+G.secs*1000;beep(440);S.v='chPlay'},
+ chHit(v){const G=g();if(!left0())return;G.log.push([G.word,+v]);hitAt=Date.now();beep(+v?880:220);if(!chMore())S.v='chRes'},
+ flip(v){const l=g().log[v];l[1]=l[1]?0:1},
+ chNext(){const G=g();G.sc[chWho()]+=G.log.filter(l=>l[1]).length;G.log=[];G.ti++;G.ti>=G.p.length*G.rounds?chDone():S.v='chReady'},chStop(){chDone()},
+ fbOut(){const G=g(),i=G.sel;G.live[i]=false;G.sel=null;G.msg=`${G.p[i]} หลุดพูด "${G.fw[i]}"`;const a=alive();if(a.length===1)end(nm(a[0])+' ชนะ!','ไม่หลุดพูดคำตัวเองจนจบ')},
+ fbPeek(){const G=g();G.msg='';goPass([G.sel],'fb','fbTalk')},fbStop(){end('จบเกม','ชนะร่วมกัน: '+alive().map(nm).join(', '))},
+ qaPick(v){qaDraw(v)},qaSkip(){qaDraw(g().kind)},qaNext(){const G=g();if(G.mode==='จริงหรือกล้า'){G.ti++;G.card=null}else qaDraw(G.mode)},qaStop(){end('จบเกม','ขอบคุณที่เล่นด้วยกัน')},
+ home(){S.v='home'},game(v){S.id=v;S.g=null;S.v='setup'},setup(){S.g=null;S.v='setup'},fin(){S.g=null;S.v='home'},resume(){S.v=S.back||'home';const G=g();if(G?.held){G.end=Date.now()+G.left;G.left=null;G.held=false}},
+ quit(){if(Date.now()-quit<3000){S.back=S.v;S.v='home';const G=g();G.open=false;if(G.end&&G.left==null){G.left=Math.max(0,G.end-Date.now());G.held=true}quit=0}else{quit=Date.now();const b=app.querySelector('[data-a=quit]');b.textContent='แตะอีกครั้งเพื่อออก';setTimeout(()=>{if(b.isConnected)b.textContent='ออกจากเกม'},3000);return 1}},
+ add(){let i=S.names.length+1;while(S.names.includes('คนที่ '+i))i++;S.names.push('คนที่ '+i)},del(v){if(S.names.length>1)S.names.splice(+v,1)},
+ opt(v){const[k,d]=v.split(','),o=opts();o[k]+=+d*(LIM[S.id](S.names.length,o)[k][4]||1);S.opt[S.id]=o},
+ start(){const n=S.names.map((x,i)=>x.trim()||'คนที่ '+(i+1));if(new Set(n).size<n.length){const e=document.getElementById('err');e.textContent='มีชื่อซ้ำกัน แก้ให้ต่างกันก่อน';e.hidden=false;return 1}
+  S.names=n;const o=opts();S.g={p:[...n],live:n.map(()=>true),sel:null,team:[]};START[S.id](n.length,o)},
+ open(){g().open=true},next(){const G=g();G.open=false;G.pick=null;G.sel=null;if(++G.qi>=G.q.length)THEN[G.then]()},
+ sel(v){g().sel=g().sel===+v?null:+v},selp(v){g().sel=v},tog(v){const t=g().team,i=t.indexOf(+v),n=QS[Math.min(8,g().p.length)][g().quests.length];if(i>=0)t.splice(i,1);else if(t.length<n)t.push(+v)},
+ go(v){g().sel=null;S.v=v},pause(){const G=g();if(G.left!=null){G.end=Date.now()+G.left;G.left=null}else G.left=Math.max(0,G.end-Date.now())},
+ ucTie(){THEN.ucRound()},ucOut(){const G=g();G.out=G.sel;G.live[G.sel]=false;G.sel=null;G.tried=false;S.v='ucShow'},
+ ucGuess(){const G=g(),z=s=>s.toLowerCase().replace(/\s/g,''),x=z(document.getElementById('guess').value);if(!x)return 1;if(x===z(G.w[0]))end('Mr. White ชนะ!','ทายคำของชาวเมืองถูก');else G.tried=true},
+ ucNext(){if(!ucWin())THEN.ucRound()},
+ spyOut(){const G=g(),i=G.sel;G.roles[i]==='s'?end('ชาวเมืองชนะ!',`${nm(i)} คือสปายจริง`):end('สปายชนะ!',`${nm(i)} ไม่ใช่สปาย`)},
+ spyTell(){const G=g();G.sel===G.place?end('สปายชนะ!','ทายสถานที่ถูก'):end('ชาวเมืองชนะ!',`สปายทายผิดว่าเป็น${esc(G.sel)}`)},
+ wwPick(){const G=g(),r=G.roles[cur()];if(r==='w'&&(G.night>1||G.kill0))G.kill=G.sel;if(r==='d')G.save=G.sel;G.pick=G.sel},
+ wwOn(){const G=g();if(G.when!=='shot'&&G.died.some(i=>G.roles[i]==='h')){G.sel=null;G.from=G.when;S.v='wwShoot';return}
+  if(wwWin())return;const w=G.when==='shot'?G.from:G.when;if(w==='dawn'){G.sel=null;clock(G.mins);S.v='wwDay'}else THEN.wwNight()},
+ wwShot(){const G=g();G.died=[G.sel];G.live[G.sel]=false;G.when='shot';S.v='wwDead'},
+ wwOut(){const G=g();G.died=[G.sel];G.saved=false;G.live[G.sel]=false;G.when='vote';S.v='wwDead'},wwSkip(){THEN.wwNight()},
+ avYes(){const G=g();G.votes=[];G.rej=0;goPass(shuf(G.team),'quest','avQuest')},
+ avNo(){const G=g();G.rej++;G.lead=(G.lead+1)%G.p.length;G.rej>=5?end('ฝ่ายร้ายชนะ!','ตั้งทีมไม่ผ่านติดกัน 5 ครั้ง'):THEN.avTeam()},
+ avCard(v){const G=g();if(+v&&!EVIL.includes(G.roles[cur()]))return 1;G.votes.push(+v);A.next()},
+ avOn(){const G=g(),w=G.quests.filter(q=>q.win).length;G.lead=(G.lead+1)%G.p.length;G.sel=null;if(w>=3)S.v='avKill';else if(G.quests.length-w>=3)end('ฝ่ายร้ายชนะ!','ภารกิจล่มครบ 3 ครั้ง');else THEN.avTeam()},
+ avStab(){const G=g(),i=G.sel;G.roles[i]==='merlin'?end('ฝ่ายร้ายพลิกชนะ!',`${nm(i)} คือ Merlin จริง`):end('ฝ่ายดีชนะ!',`นักฆ่าชี้ ${nm(i)} ซึ่งไม่ใช่ Merlin`)},
+ cnMix(){START.cn(g().p.length)},cnGo(){THEN.cnCap()},num(v){g().num=Math.min(9,Math.max(1,g().num+ +v))},
+ cnStop(){cnNext('จบตา เปลี่ยนทีม')},
+ cnOpen(){const G=g(),c=G.cards[G.sel],o=G.turn==='r'?'b':'r';c.o=true;G.sel=null;if(c.c==='x')return end(TEAM[o]+'ชนะ!',`${TEAM[G.turn]}เปิดโดนคำดำ "${c.w}"`);
+  for(const t of['r','b'])if(!left(t))return end(TEAM[t]+'ชนะ!','เปิดคำของทีมครบทุกคำ');
+  if(c.c!==G.turn)return cnNext(`"${c.w}" เป็น${c.c==='n'?'คำกลาง':'คำของ'+TEAM[o]} หมดตา`);
+  if(!--G.tries)return cnNext(`"${c.w}" ถูก และทายครบแล้ว`);G.msg=`"${c.w}" ถูก ทายต่อได้`}};
+
+const tick=()=>{if(S.v==='chPlay'&&S.g){const ms=left0(),T=g().secs*1000,cd=document.getElementById('cd');if(!ms){S.v='chRes';beep(300,.7);try{navigator.vibrate?.(500)}catch{}draw();return}if(cd){if(ms<=T){beep(660);draw();return}cd.textContent=Math.ceil((ms-T)/1000)}}
+ const t=document.getElementById('t');if(!t)return;const G=g(),ms=Math.max(0,G.left??G.end-Date.now()),s=Math.ceil(ms/1000);t.textContent=s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'หมดเวลา';if(!s&&rang!==G.end){rang=G.end;try{navigator.vibrate?.([300,100,300])}catch{}}};
+let last='',last2='';
+const draw=()=>{app.innerHTML=V[S.v]();tick();save();const G=S.g,k=[S.v,G?.qi,G?.open,G?.round,G?.rej,S.id==='qa'?G?.card:''].join(),k2=k+(G?.cards?.filter(c=>c.o).length??'')+(G?.log?.length??'');if(k!==last)scrollTo(0,0);if(k2!==last2)drawn=Date.now();last=k;last2=k2};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;e.preventDefault();
+ if(S.v!=='home'&&S.v!=='setup'&&Date.now()-drawn<350)return; /* a double tap must never open the next player's secret */
+ if(!A[b.dataset.a](b.dataset.v))draw()});
+app.addEventListener('input',e=>{const i=e.target.dataset.n;if(i!=null){S.names[+i]=e.target.value;save()}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();e.target.blur()}});
+setInterval(tick,200);
+const start=d=>{let o=d?.s;try{o=JSON.parse(localStorage.getItem(KEY))||o}catch{}if(o&&V[o.v])S={...S,...o};if(S.g)S.g.open=false;draw()};
+window.claude?.use?.('permissions')?.then(async p=>{perm=p;const s=await p?.state?.('motion');if(s==='granted'){granted=true;hear()}else if(s==='unavailable'){tilt='none';ready()}}).catch(()=>{});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
