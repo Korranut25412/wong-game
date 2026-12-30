@@ -512,7 +512,7 @@ Object.assign(A,{
 const TO={bomb(){beep(90,1);lose([chWho()],`ระเบิดคามือในหัวข้อ ${g().topic}`)},bowl(){bowlTurn('หมดเวลา เปลี่ยนทีม')},five(){S.v='fiveJ'}};
 
 /* ===== โหมดสองคน ===== */
-const DUO=['know','same','talk','td2','sweet','mem','four','code','ship','box','oth','story'],KIND2={'รู้จักกันมากขึ้น':['know','same','talk'],'หวานๆ กับฮา':['td2','sweet','story'],'แข่งกันสองคน':['ship','oth','four','box','code','mem'],'เกมในวงที่เล่นสองคนได้':GAMES.filter(x=>x.min<=2).map(x=>x.id)};
+const DUO=['know','same','talk','td2','sweet','mem','four','code','ship','box','oth','story'],KIND2={'รู้จักกันมากขึ้น':['know','same','talk'],'หวานๆ กับฮา':['td2','sweet','story'],'แข่งกันสองคน':['ship','oth','four','box','code','mem'],'เกมในวงที่เล่นสองคนได้':GAMES.filter(x=>x.min<=2&&!x.duo).map(x=>x.id)};
 const mate=i=>1-i,SAMEQ=()=>{if(rnd(2))return{q:'ใคร'+one(WHO2,'2:'),c:g().p};return{q:'เลือกอันไหน',c:duo()}};
 const roster=two=>{if(!!S.two!==!!two){[S.names,S.alt]=[S.alt||['เรา','แฟน'],S.names];S.two=!!two}};
 const crown=(sc,unit)=>{const G=g(),[a,b]=sc;end(a===b?'เสมอกัน!':nm(a>b?0:1)+' ชนะ!',a===b?'แบ่งรางวัลกันไป':'');G.tab=G.p.map((n,i)=>[n,`${sc[i]} ${unit}`]);G.prize=one(PRIZE,'z:')};
