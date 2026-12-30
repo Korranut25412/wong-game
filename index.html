@@ -370,11 +370,13 @@ const SUIT=['♠','♥','♦','♣'],RANK=['A','2','3','4','5','6','7','8','9','
 const card=(r,s)=>`<div class="card${s==='♥'||s==='♦'?' red':''}"><b>${r}</b><span>${s}</span></div>`;
 const bar=(m,x)=>`<div class="wave"><div class="track">${m!=null?`<em class="tg" style="left:${m}%"></em>`:''}${x!=null?`<em class="gs" style="left:${x}%"></em>`:''}</div><div class="row"><b>${esc(g().wv[0])}</b><b style="text-align:right">${esc(g().wv[1])}</b></div></div>`;
 const wordsIn=()=>pk()==='คละทุกหมวด'?PLAY:[...new Set(Object.values(CATG[pk()]).flat())];
+/* คู่กลุ่มที่คำไม่ปนกัน กันควิซตอบได้สองทาง */
+const QOK={'ของกิน':['กีฬา','ที่เที่ยวกับสถานที่'],'สัตว์กับธรรมชาติ':['ของรอบตัว','กีฬา'],'ของรอบตัว':['สัตว์กับธรรมชาติ','ที่เที่ยวกับสถานที่'],'กีฬา':['ของกิน','สัตว์กับธรรมชาติ'],'ที่เที่ยวกับสถานที่':['ของกิน','ของรอบตัว']};
 const quizQ=()=>{const k=rnd(4),r=a=>a[rnd(a.length)];
  if(k<2){const x=CAPS[+one(CAPS.map((_,i)=>String(i)),'c'+k)],o=shuf(CAPS.filter(c=>c!==x)).slice(0,3);return{q:k?`${x[1]} เป็นเมืองหลวงของที่ไหน`:`เมืองหลวงของ${x[0]}คือ`,a:x[k?0:1],c:shuf([x,...o].map(c=>c[k?0:1])),why:`${x[0]} เมืองหลวงคือ${x[1]}`}}
- const [A1,B1]=shuf(QG),ca=r(Object.keys(CATG[A1])),wa=CATG[A1][ca];
+ const A1=r(QG),B1=r(QOK[A1]),ca=r(Object.keys(CATG[A1])),wa=CATG[A1][ca];
  if(k===2){const inA=new Set(Object.values(CATG[A1]).flat());let w;do w=one(r(Object.values(CATG[B1])),'o:');while(inA.has(w));return{q:'คำไหนไม่เข้าพวก',a:w,c:shuf([w,...shuf(wa).slice(0,3)]),why:`อีก 3 คำอยู่หมวด${ca}`}}
- const w=one(wa,'k:'),o=shuf(QG.filter(x=>x!==A1).flatMap(x=>Object.entries(CATG[x])).filter(([,l])=>!l.includes(w))).slice(0,3).map(x=>x[0]);return{q:`"${w}" อยู่ในหมวดไหน`,a:ca,c:shuf([ca,...o]),why:`${w} อยู่หมวด${ca}`}};
+ const w=one(wa,'k:'),o=shuf(QOK[A1].flatMap(x=>Object.entries(CATG[x])).filter(([,l])=>!l.includes(w))).slice(0,3).map(x=>x[0]);return{q:`"${w}" อยู่ในหมวดไหน`,a:ca,c:shuf([ca,...o]),why:`${w} อยู่หมวด${ca}`}};
 
 Object.assign(LIM,{
  bomb:()=>({t:['ระเบิดช้าสุด (วินาที)',30,90,50,10]}),num:()=>({m:['เลขสูงสุด',50,500,100,50]}),croc:()=>({f:['จำนวนฟัน',8,24,14,2]}),king:()=>({}),hilo:()=>({}),wheel:()=>({}),side:()=>({}),
